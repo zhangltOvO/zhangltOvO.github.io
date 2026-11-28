@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 · 项目资料站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230a6640%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E铝%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><a href="index.html" style="color:inherit">← 项目资料站</a></div>
+      <nav><a href="index.html">主界面</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 连接设置 -->
+    <section class="admin-panel" id="panel-conn">
+      <h2>① 连接 GitHub 仓库</h2>
+      <p class="panel-note">
+        首次使用需要一次性创建 GitHub 个人访问令牌（PAT）：
+        打开 <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">github.com/settings/tokens/new（Classic）</a>
+        → Note 随便填 → 勾选 <b>repo</b> → Generate token → 把令牌粘贴到下方。
+        本后台会把每次上传/修改<b>同步推送到三个站点仓库</b>（zhanglt.cc.cd、hurong.cc.cd、cogreen.cc.cd）。
+        令牌只保存在你本机浏览器的 localStorage，不会上传到任何服务器。
+      </p>
+      <div class="row">
+        <div class="field">
+          <label for="gh-token">GitHub 访问令牌</label>
+          <input type="password" id="gh-token" placeholder="github_pat_… 或 ghp_…" autocomplete="off">
+        </div>
+        <div class="field" style="flex:0 0 200px">
+          <label for="gh-branch">分支</label>
+          <select id="gh-branch"><option>main</option></select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btn-save-token">保存并连接</button>
+        <button class="btn" id="btn-clear-token">清除本机令牌</button>
+      </div>
+      <div class="status" id="conn-status"></div>
+    </section>
+
+    <!-- 2. 文件管理 -->
+    <section class="admin-panel">
+      <h2>② 上传 / 替换文件</h2>
+      <p class="panel-note">
+        选择本地文件后点击上传：同名文件会<b>直接替换</b>为最新版本（覆盖旧文件），新文件名会新增。
+        建议使用英文文件名（如 report.pdf）。上传成功后，记得在 ③ 中更新对应的标题与摘要。
+      </p>
+      <div class="field">
+        <label for="upload-input">选择文件（可多选）</label>
+        <input type="file" id="upload-input" multiple>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btn-upload">上传到 files/ 目录</button>
+        <button class="btn" id="btn-refresh">刷新文件列表</button>
+      </div>
+      <div class="status" id="upload-status"></div>
+      <div id="filelist-box"></div>
+    </section>
+
+    <!-- 3. 站点数据 -->
+    <section class="admin-panel">
+      <h2>③ 编辑站点数据（data.js）</h2>
+      <p class="panel-note">
+        data.js 集中管理主界面所有内容：文档标题、摘要、文件路径、更新日期，以及预留模块入口。
+        修改后点击保存，主界面与查看页会自动同步。新增文档：在 docs 数组追加一条，并先在 ② 上传对应文件。
+      </p>
+      <div class="field">
+        <textarea id="datajs" spellcheck="false"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btn-save-data">保存 data.js</button>
+        <button class="btn" id="btn-reload-data">放弃修改并重新读取</button>
+      </div>
+      <div class="status" id="data-status"></div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
